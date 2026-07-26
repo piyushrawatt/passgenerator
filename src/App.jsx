@@ -1,43 +1,109 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useState } from "react";
 
 function App() {
-  const [length,setlength] =useState(8)
-  const[numallow,setnumallow] = useState(false)
-  const [charallow,setcharallow] = useState(false)
-  const[pass,setpass] = useState("")
+  const [length, setLength] = useState(12);
+  const [numAllow, setNumAllow] = useState(true);
+  const [charAllow, setCharAllow] = useState(true);
+  const [password, setPassword] = useState("");
 
-  const passgenerator = useCallback(()=>{
-    let pass =""
-    let str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrustuvwxyz"
+  const generatePassword = useCallback(() => {
+    let str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    let pass = "";
 
+    if (numAllow) str += "0123456789";
+    if (charAllow) str += "!@#$%^&*()_+-=[]{}|;:',.<>?/";
 
-    if(numallow) str+= ("0123456789")
-      if(charallow) str+="!@#$%%^&*()_+:~"
+    for (let i = 0; i < length; i++) {
+      const randomIndex = Math.floor(Math.random() * str.length);
+      pass += str.charAt(randomIndex);
+    }
 
+    setPassword(pass);
+  }, [length, numAllow, charAllow]);
 
-  for(let i = 1;i<=array.length;i++){
-    let char = Math.floor(Math.random()*str.length+1)
-pass = str.charAt(char) //seethis 
-  }
+  useEffect(() => {
+    generatePassword();
+  }, [generatePassword]);
 
-  setpass(pass)
-
-  },[numallow,charallow,setpass])
+  const copyPassword = () => {
+    navigator.clipboard.writeText(password);
+    alert("Password copied!");
+  };
 
   return (
-    <div className='bg-gray-800 h-screen w-full  flex justify-center items-center  '>
-      <div className='flex justify-center items-center flex-col h-fit w-120 border rounded-2xl gap-10'>
-      <h1 className='text-center text-black text-4xl font-bold'>PASS GENERATOR</h1>
-   <div>  <input 
-      className='text-center outline-1 w-90 h-10 rounded-2xl bg-white text-black border-b-0 border-red-400'
-       type="text" 
-       value={pass}
-       placeholder='password'/>
-       <button className='border h-max text-2xl rounded bg-blue-400'>COPY</button>
-       </div> 
+    <div className="min-h-screen bg-gradient-to-r from-slate-900 via-gray-800 to-slate-900 flex items-center justify-center px-4">
+      <div className="w-full max-w-xl bg-gray-900 rounded-2xl shadow-2xl p-8 border border-gray-700">
+
+        <h1 className="text-4xl font-bold text-center text-white mb-8">
+          🔐 Password Generator
+        </h1>
+
+        <div className="flex mb-6">
+          <input
+            type="text"
+            value={password}
+            readOnly
+            className="flex-1 p-3 rounded-l-lg bg-white text-black outline-none text-lg"
+          />
+
+          <button
+            onClick={copyPassword}
+            className="bg-blue-600 hover:bg-blue-700 px-6 text-white font-semibold rounded-r-lg transition"
+          >
+            Copy
+          </button>
+        </div>
+
+        <div className="mb-6">
+          <div className="flex justify-between text-white mb-2">
+            <span>Password Length</span>
+            <span>{length}</span>
+          </div>
+
+          <input
+            type="range"
+            min={6}
+            max={30}
+            value={length}
+            onChange={(e) => setLength(Number(e.target.value))}
+            className="w-full cursor-pointer"
+          />
+        </div>
+
+        <div className="flex flex-col gap-4 text-white">
+
+          <label className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              checked={numAllow}
+              onChange={() => setNumAllow((prev) => !prev)}
+              className="w-5 h-5"
+            />
+            Include Numbers
+          </label>
+
+          <label className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              checked={charAllow}
+              onChange={() => setCharAllow((prev) => !prev)}
+              className="w-5 h-5"
+            />
+            Include Special Characters
+          </label>
+
+        </div>
+
+       
+        <button
+          onClick={generatePassword}
+          className="mt-8 w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition duration-300"
+        >
+          Generate Password
+        </button>
+      </div>
     </div>
-    </div>
-  )
+  );
 }
 
-export default App
+export default App;
