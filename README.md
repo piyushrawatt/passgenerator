@@ -1,14 +1,22 @@
 # Password Generator
 
-A simple password generator that creates strong and secure random passwords.
+A modern password generator built with **React** that creates strong, secure, and customizable random passwords.
 
 ## Features
-- Generate random passwords
-- Customizable password length
-- Includes uppercase, lowercase, numbers, and symbols
-- Simple and responsive interface
+
+* Generate strong and secure random passwords
+* Customize password length
+* Include uppercase letters
+* Include lowercase letters
+* Include numbers
+* Include special characters
+* Copy generated passwords to the clipboard
+* Responsive and user-friendly interface
 
 ## Technologies Used
-- HTML
-- CSS
-- JavaScript
+
+* React
+* JavaScript (ES6+)
+* HTML5
+* CSS3
+
